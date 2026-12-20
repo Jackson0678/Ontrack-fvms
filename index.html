@@ -11,123 +11,127 @@
 :root {
   --navy:#101f3c;
   --blue:#243d62;
-  --light:#f1f4f8;
+  --light:#f3f6fb;
   --white:#ffffff;
-  --muted:#64748b;
+  --text:#243247;
+  --muted:#66758a;
+  --border:#dce3ed;
 }
-* {box-sizing:border-box;}
-html {scroll-behavior:smooth;}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
   margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--navy);
+  font-family:Arial,Helvetica,sans-serif;
   background:var(--light);
+  color:var(--text);
   line-height:1.6;
 }
 header {
   background:var(--navy);
   color:white;
-  padding:18px 7%;
+  padding:16px 5%;
   display:flex;
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
-  gap:15px;
+  gap:12px;
 }
-.brand {font-size:23px;font-weight:bold;}
-.brand span {color:#a9c5ec;}
-nav {display:flex;flex-wrap:wrap;gap:16px;}
-nav a {color:white;text-decoration:none;font-size:14px;}
-nav a:hover {color:#a9c5ec;}
+.logo {font-size:21px;font-weight:bold}
+nav {display:flex;flex-wrap:wrap;gap:15px}
+nav a {color:white;text-decoration:none;font-size:14px}
+nav a:hover {text-decoration:underline}
 .hero {
-  background:linear-gradient(135deg,#101f3c,#243d62);
+  background:linear-gradient(135deg,var(--navy),var(--blue));
   color:white;
-  padding:70px 7%;
+  padding:65px 6%;
   text-align:center;
 }
-.cap {font-size:48px;}
-.hero h1 {font-size:clamp(30px,5vw,48px);margin:10px 0;}
-.hero p {max-width:650px;margin:12px auto;color:#e0e8f4;}
-.section {padding:45px 7%;}
-.section h2 {font-size:27px;margin-bottom:8px;}
-.intro {color:var(--muted);}
-.grid {
+.hero h1 {font-size:34px;margin:8px 0}
+.hero p {max-width:700px;margin:12px auto}
+section {padding:38px 6%;scroll-margin-top:15px}
+.section-title {color:var(--navy);margin-bottom:8px}
+.intro {color:var(--muted);margin-top:0}
+.programmes,.resource-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-  margin-top:25px;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
 }
 .card {
   background:white;
-  padding:23px;
+  padding:22px;
   border-radius:12px;
-  box-shadow:0 3px 14px rgba(16,31,60,.06);
+  border:1px solid var(--border);
+  box-shadow:0 3px 12px rgba(16,31,60,.05);
 }
-.card h3 {margin-top:0;}
-.card p {color:var(--muted);}
+.card h3 {color:var(--navy);margin-top:0}
 .btn {
   display:inline-block;
   background:var(--navy);
   color:white;
+  padding:10px 16px;
+  border-radius:7px;
   text-decoration:none;
-  padding:10px 18px;
-  border-radius:6px;
   margin-top:8px;
 }
-.btn:hover {background:var(--blue);}
-.notice {
-  background:#e3eaf4;
-  border-left:4px solid var(--blue);
-  padding:18px;
-  border-radius:6px;
-  margin-top:20px;
-}
-.year-card {border-top:4px solid var(--blue);}
-.semester {
+.year-card {
   background:white;
-  border-radius:10px;
-  margin:15px 0;
-  box-shadow:0 2px 10px rgba(16,31,60,.05);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin:18px 0;
+}
+.year-card h3 {color:var(--navy);margin-top:0}
+details {
+  background:#f8faff;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:12px 0;
   overflow:hidden;
 }
-.semester summary {
-  background:#e3eaf4;
-  padding:16px;
-  font-weight:bold;
+summary {
   cursor:pointer;
+  padding:14px;
+  color:var(--navy);
+  font-weight:bold;
 }
-.semester-content {padding:18px;}
-.unit-box {
-  border:1px solid #dce3ed;
+.unit-list {padding:0 12px 12px}
+.unit {
+  background:white;
+  border:1px solid var(--border);
   border-radius:8px;
-  padding:15px;
-  margin:12px 0;
+  margin:10px 0;
+  padding:13px;
 }
-.unit-box h4 {margin:0 0 8px;}
-.resource-list {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:10px;
+.unit-name {font-weight:bold;color:var(--blue)}
+.unit-code {color:var(--muted);font-size:13px}
+.unit details {margin:10px 0 0}
+.unit details summary {font-size:14px}
+.resource-note {
+  padding:10px 13px;
+  color:var(--muted);
+  font-size:13px;
 }
-.resource-item {
-  background:var(--light);
-  padding:10px;
+.notice {
+  background:#eef3fa;
+  border-left:4px solid var(--blue);
+  padding:14px;
   border-radius:6px;
-  font-size:14px;
+  margin-top:15px;
 }
 footer {
   background:var(--navy);
   color:white;
-  padding:28px 7%;
   text-align:center;
+  padding:25px 6%;
   font-size:13px;
 }
-footer p {color:#d4deeb;}
+footer p {margin:5px}
 @media(max-width:600px) {
-  header {justify-content:center;text-align:center;}
-  nav {justify-content:center;}
-  .hero {padding:50px 6%;}
-  .section {padding:35px 6%;}
+  header {justify-content:center;text-align:center}
+  nav {justify-content:center;gap:10px}
+  .hero {padding:48px 6%}
+  .hero h1 {font-size:27px}
+  section {padding:30px 5%}
 }
 </style>
 </head>
@@ -135,7 +139,7 @@ footer p {color:#d4deeb;}
 <body>
 
 <header>
-  <div class="brand">🎓 OnTrack <span>FVMS</span></div>
+  <div class="logo">🎓 OnTrack FVMS</div>
   <nav>
     <a href="#home">Home</a>
     <a href="#programmes">Programmes</a>
@@ -146,256 +150,294 @@ footer p {color:#d4deeb;}
   </nav>
 </header>
 
+<main>
+
 <section class="hero" id="home">
-  <div class="cap">🎓</div>
+  <div style="font-size:42px">🎓</div>
   <h1>Welcome to OnTrack FVMS</h1>
   <h2>One faculty. One academic platform.</h2>
-  <p>
-    A shared academic support space connecting BSc and BVM
-    students through learning resources, revision support
-    and faculty academic updates.
-  </p>
+  <p>A shared academic support space connecting BSc and BVM students through learning resources, revision support and faculty academic updates.</p>
+  <a class="btn" href="#programmes" style="background:white;color:#101f3c">Explore Programmes</a>
 </section>
 
-<section class="section" id="programmes">
-  <h2>Our Programmes</h2>
+<section id="programmes">
+  <h2 class="section-title">Our Programmes</h2>
   <p class="intro">One platform serving both academic programmes.</p>
-
-  <div class="grid">
+  <div class="programmes">
     <div class="card">
-      <h3>BSc Animal Health</h3>
-      <p>Academic support and learning resources for BSc students.</p>
+      <h3>🐾 BSc Animal Health</h3>
+      <p>Academic support and learning resources for BSc Animal Health Management students.</p>
       <a class="btn" href="#bsc">Explore BSc</a>
     </div>
-
     <div class="card">
-      <h3>Bachelor of Veterinary Medicine</h3>
+      <h3>🩺 Bachelor of Veterinary Medicine</h3>
       <p>Academic support and learning resources for BVM students.</p>
       <a class="btn" href="#bvm">Explore BVM</a>
     </div>
   </div>
 </section>
 
-<section class="section" id="bsc">
-  <h2>BSc Animal Health Resources</h2>
-  <p class="intro">
-    Select your year of study, then open a semester to explore
-    its academic resources.
-  </p>
+<section id="bsc">
+  <h2 class="section-title">BSc Animal Health Resources</h2>
+  <p class="intro">Browse learning resources by year, semester and course unit.</p>
 
-  <div class="notice">
-    <strong>How to use this section</strong>
-    <p>
-      Choose your year, open Semester 1 or Semester 2,
-      and find the learning materials organised for that semester.
-    </p>
+  <div class="year-card">
+    <h3>Year 1</h3>
+    <p>Course units are arranged according to their respective semesters.</p>
+
+    <details>
+      <summary>Semester 1 — 7 Course Units</summary>
+      <div class="unit-list">
+
+        <div class="unit">
+          <div class="unit-name">Introduction to Academic Communication Skills</div>
+          <div class="unit-code">COMS 111</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Environmental Education</div>
+          <div class="unit-code">ENSC 104</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Ethics, Integrity and National Values</div>
+          <div class="unit-code">PHIL 108</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Gross Anatomy</div>
+          <div class="unit-code">VAPP 111</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Veterinary Physiology I</div>
+          <div class="unit-code">VAPP 131</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">General Inorganic &amp; Physical Chemistry</div>
+          <div class="unit-code">CHEM 111</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Introduction to Animal Health Management</div>
+          <div class="unit-code">VSTP 111</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+      </div>
+    </details>
+
+    <details>
+      <summary>Semester 2 — 7 Course Units</summary>
+      <div class="unit-list">
+
+        <div class="unit">
+          <div class="unit-name">Principles of Entrepreneurship</div>
+          <div class="unit-code">AGBM 102</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Applied Animal Behaviour</div>
+          <div class="unit-code">VAPP 133</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Introduction to Agricultural Economics</div>
+          <div class="unit-code">AGEC 111</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Histology</div>
+          <div class="unit-code">VAPP 121</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Basic Embryology</div>
+          <div class="unit-code">VAPP 141</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Veterinary Physiology II</div>
+          <div class="unit-code">VAPP 132</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+        <div class="unit">
+          <div class="unit-name">Introduction to Organic Chemistry</div>
+          <div class="unit-code">CHEM 130</div>
+          <details>
+            <summary>Lecture Notes</summary>
+            <div class="resource-note">Lecture notes for this unit will be added here.</div>
+          </details>
+          <details>
+            <summary>Revision Questions</summary>
+            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
+          </details>
+        </div>
+
+      </div>
+    </details>
   </div>
 
-  <div class="grid">
+  <div class="year-card">
+    <h3>Year 2</h3>
+    <p>Course units and learning resources are being prepared.</p>
+  </div>
 
-    <div class="card year-card">
-      <h3>📘 BSc Year 1</h3>
-      <p>First-year academic resources.</p>
+  <div class="year-card">
+    <h3>Year 3</h3>
+    <p>Course units and learning resources are being prepared.</p>
+  </div>
 
-      <details class="semester">
-        <summary>Semester 1</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="semester">
-        <summary>Semester 2</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-    </div>
-
-    <div class="card year-card">
-      <h3>📗 BSc Year 2</h3>
-      <p>Second-year academic resources.</p>
-
-      <details class="semester">
-        <summary>Semester 1</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="semester">
-        <summary>Semester 2</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-    </div>
-
-    <div class="card year-card">
-      <h3>📙 BSc Year 3</h3>
-      <p>Third-year academic resources.</p>
-
-      <details class="semester">
-        <summary>Semester 1</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="semester">
-        <summary>Semester 2</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-    </div>
-
-    <div class="card year-card">
-      <h3>📕 BSc Year 4</h3>
-      <p>Fourth-year academic resources.</p>
-
-      <details class="semester">
-        <summary>Semester 1</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="semester">
-        <summary>Semester 2</summary>
-        <div class="semester-content">
-          <div class="unit-box">
-            <h4>Unit learning materials</h4>
-            <div class="resource-list">
-              <div class="resource-item">📄 Lecture notes</div>
-              <div class="resource-item">❓ Revision questions</div>
-              <div class="resource-item">📝 CAT revision</div>
-              <div class="resource-item">🔬 Practical materials</div>
-              <div class="resource-item">📚 Authorised past papers</div>
-            </div>
-            <p>Unit materials will be added here.</p>
-          </div>
-        </div>
-      </details>
-    </div>
-
+  <div class="year-card">
+    <h3>Year 4</h3>
+    <p>Course units and learning resources are being prepared.</p>
   </div>
 </section>
 
-<section class="section" id="bvm">
-  <h2>Bachelor of Veterinary Medicine</h2>
-  <p class="intro">
-    A dedicated academic resource area for BVM students.
-  </p>
-  <div class="grid">
-    <div class="card">
-      <h3>BVM Years 1–5</h3>
-      <p>Learning resources, revision support and practical materials.</p>
-      <p><strong>Coming soon.</strong></p>
+<section id="bvm">
+  <h2 class="section-title">Bachelor of Veterinary Medicine Resources</h2>
+  <p class="intro">Academic support and learning resources for BVM students.</p>
+
+  <div class="resource-grid">
+    <div class="card"><h3>BVM Year 1</h3><p>Coming soon.</p></div>
+    <div class="card"><h3>BVM Year 2</h3><p>Coming soon.</p></div>
+    <div class="card"><h3>BVM Year 3</h3><p>Coming soon.</p></div>
+    <div class="card"><h3>BVM Year 4</h3><p>Coming soon.</p></div>
+    <div class="card"><h3>BVM Year 5</h3><p>Coming soon.</p></div>
+  </div>
+</section>
+
+<section id="announcements">
+  <h2 class="section-title">Announcements</h2>
+  <div class="card">
+    <h3>Welcome to OnTrack FVMS</h3>
+    <p>This platform is being developed to support academic communication, learning and revision across BSc and BVM programmes.</p>
+    <p>Further academic updates will be shared here.</p>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About OnTrack FVMS</h2>
+  <div class="card">
+    <p>OnTrack FVMS is an independent academic support prototype designed to bring BSc and BVM students together through organised learning resources, revision support and academic updates.</p>
+    <p>Our goal is to encourage academic collaboration, accessibility of learning materials and a stronger sense of unity across the faculty.</p>
+    <div class="notice">
+      <strong>Important notice:</strong> OnTrack FVMS is an independent academic support prototype. It is not yet affiliated with or endorsed by the Faculty.
     </div>
   </div>
 </section>
 
-<section class="section" id="announcements">
-  <h2>Announcements</h2>
-  <div class="notice">
-    <strong>Welcome to OnTrack FVMS.</strong>
-    <p>Academic announcements and important updates will appear here.</p>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <h2>About OnTrack FVMS</h2>
-  <p>
-    OnTrack FVMS is an independent academic support prototype
-    designed to bring BSc and BVM students together in one
-    accessible learning environment.
-  </p>
-  <p>
-    Our goal is to encourage academic collaboration,
-    resource sharing and a stronger learning community.
-  </p>
-
-  <div class="notice">
-    This is an independent academic support prototype.
-    It is not yet affiliated with or endorsed by the Faculty.
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="brand">🎓 OnTrack FVMS</div>
+  <p><strong>🎓 OnTrack FVMS</strong></p>
   <p>One faculty. One academic platform.</p>
-  <p>© 2026 OnTrack FVMS — Prototype</p>
+  <p>Independent academic support prototype.</p>
+  <p>&copy; 2026 OnTrack FVMS. All rights reserved.</p>
 </footer>
 
 </body>
