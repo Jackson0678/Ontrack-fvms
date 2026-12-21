@@ -1,444 +1,182 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101f3c">
 <title>OnTrack FVMS | One faculty. One academic platform.</title>
-
 <style>
-:root {
-  --navy:#101f3c;
-  --blue:#243d62;
-  --light:#f3f6fb;
-  --white:#ffffff;
-  --text:#243247;
-  --muted:#66758a;
-  --border:#dce3ed;
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--light);
-  color:var(--text);
-  line-height:1.6;
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:16px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.logo {font-size:21px;font-weight:bold}
-nav {display:flex;flex-wrap:wrap;gap:15px}
-nav a {color:white;text-decoration:none;font-size:14px}
-nav a:hover {text-decoration:underline}
-.hero {
-  background:linear-gradient(135deg,var(--navy),var(--blue));
-  color:white;
-  padding:65px 6%;
-  text-align:center;
-}
-.hero h1 {font-size:34px;margin:8px 0}
-.hero p {max-width:700px;margin:12px auto}
-section {padding:38px 6%;scroll-margin-top:15px}
-.section-title {color:var(--navy);margin-bottom:8px}
-.intro {color:var(--muted);margin-top:0}
-.programmes,.resource-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:18px;
-}
-.card {
-  background:white;
-  padding:22px;
-  border-radius:12px;
-  border:1px solid var(--border);
-  box-shadow:0 3px 12px rgba(16,31,60,.05);
-}
-.card h3 {color:var(--navy);margin-top:0}
-.btn {
-  display:inline-block;
-  background:var(--navy);
-  color:white;
-  padding:10px 16px;
-  border-radius:7px;
-  text-decoration:none;
-  margin-top:8px;
-}
-.year-card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-  margin:18px 0;
-}
-.year-card h3 {color:var(--navy);margin-top:0}
-details {
-  background:#f8faff;
-  border:1px solid var(--border);
-  border-radius:9px;
-  margin:12px 0;
-  overflow:hidden;
-}
-summary {
-  cursor:pointer;
-  padding:14px;
-  color:var(--navy);
-  font-weight:bold;
-}
-.unit-list {padding:0 12px 12px}
-.unit {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:8px;
-  margin:10px 0;
-  padding:13px;
-}
-.unit-name {font-weight:bold;color:var(--blue)}
-.unit-code {color:var(--muted);font-size:13px}
-.unit details {margin:10px 0 0}
-.unit details summary {font-size:14px}
-.resource-note {
-  padding:10px 13px;
-  color:var(--muted);
-  font-size:13px;
-}
-.notice {
-  background:#eef3fa;
-  border-left:4px solid var(--blue);
-  padding:14px;
-  border-radius:6px;
-  margin-top:15px;
-}
-footer {
-  background:var(--navy);
-  color:white;
-  text-align:center;
-  padding:25px 6%;
-  font-size:13px;
-}
-footer p {margin:5px}
-@media(max-width:600px) {
-  header {justify-content:center;text-align:center}
-  nav {justify-content:center;gap:10px}
-  .hero {padding:48px 6%}
-  .hero h1 {font-size:27px}
-  section {padding:30px 5%}
-}
+:root{--navy:#101f3c;--blue:#243d62;--light:#f3f6fb;--white:#fff;--text:#243247;--muted:#66758a;--border:#dce3ed;--green:#16794b;--red:#a52b35}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px Arial,Helvetica,sans-serif;background:var(--light);color:var(--text);line-height:1.55}
+header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-size:21px;font-weight:bold}nav{display:flex;gap:13px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:white;padding:55px 6%;text-align:center}.hero h1{font-size:32px;margin:8px}.hero p{max-width:720px;margin:12px auto}
+section{padding:32px 6%;scroll-margin-top:12px}.section-title{color:var(--navy);margin:0 0 8px}.intro,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card,.panel,.year-card{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;margin:12px 0;box-shadow:0 3px 12px #101f3c0a}.card h3,.panel h2{color:var(--navy);margin-top:0}
+button,.btn{display:inline-block;border:0;border-radius:7px;background:var(--navy);color:white;padding:10px 15px;text-decoration:none;cursor:pointer;font-size:14px}button.secondary,.btn.secondary{background:#e9eef6;color:var(--navy)}button.danger{background:var(--red)}button:disabled{opacity:.55;cursor:not-allowed}
+input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:7px;margin:5px 0 12px;background:white;color:var(--text)}label{font-size:14px;font-weight:bold;display:block}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+details{background:#f8faff;border:1px solid var(--border);border-radius:9px;margin:10px 0}summary{padding:13px;cursor:pointer;color:var(--navy);font-weight:bold}.unit{background:white;border:1px solid var(--border);border-radius:8px;padding:13px;margin:9px 0}.unit-code{font-size:13px;color:var(--muted)}
+.status{font-size:12px;padding:3px 8px;border-radius:20px;background:#fff2d8;color:#7a5100}.status.approved{background:#e4f5eb;color:var(--green)}.status.rejected{background:#fdebed;color:var(--red)}
+.resource{border-top:1px solid var(--border);padding:12px 0}.resource:first-child{border-top:0}.small{font-size:13px;color:var(--muted)}.notice{background:#eef3fa;border-left:4px solid var(--blue);padding:13px;border-radius:6px;margin:12px 0}
+.hidden{display:none!important}#message{padding:10px;border-radius:7px;margin:10px 0;display:none}#message.error{display:block;background:#fdebed;color:var(--red)}#message.success{display:block;background:#e4f5eb;color:var(--green)}
+footer{background:var(--navy);color:white;text-align:center;padding:22px;font-size:13px}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{padding:42px 5%}.hero h1{font-size:26px}section{padding:26px 5%}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">🎓 OnTrack FVMS</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#programmes">Programmes</a>
-    <a href="#bsc">BSc Resources</a>
-    <a href="#bvm">BVM Resources</a>
-    <a href="#announcements">Announcements</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
-
+<header><div class="logo">🎓 OnTrack FVMS</div><nav>
+<a href="#home">Home</a><a href="#programmes">Programmes</a><a href="#resources">Learning Resources</a><a href="#account">Login</a><a href="#about">About</a>
+</nav></header>
 <main>
+<section class="hero" id="home"><div style="font-size:40px">🎓</div><h1>Welcome to OnTrack FVMS</h1><h2>One faculty. One academic platform.</h2><p>A shared academic support space connecting BSc and BVM students through learning resources, revision support and academic updates.</p><a class="btn secondary" href="#resources">Explore Resources</a></section>
+<section id="programmes"><h2 class="section-title">Our Programmes</h2><div class="grid">
+<div class="card"><h3>🐾 BSc Animal Health</h3><p>Academic support and learning resources for BSc Animal Health Management students.</p></div>
+<div class="card"><h3>🩺 Bachelor of Veterinary Medicine</h3><p>Academic support and learning resources for BVM students.</p></div>
+</div></section>
 
-<section class="hero" id="home">
-  <div style="font-size:42px">🎓</div>
-  <h1>Welcome to OnTrack FVMS</h1>
-  <h2>One faculty. One academic platform.</h2>
-  <p>A shared academic support space connecting BSc and BVM students through learning resources, revision support and faculty academic updates.</p>
-  <a class="btn" href="#programmes" style="background:white;color:#101f3c">Explore Programmes</a>
+<section id="resources"><h2 class="section-title">Learning Resources</h2><p class="intro">Choose a programme, year, semester and course unit to find approved materials.</p>
+<div class="panel"><div class="row">
+<div><label for="viewProgramme">Programme</label><select id="viewProgramme"><option>BSc</option><option>BVM</option></select></div>
+<div><label for="viewYear">Year</label><select id="viewYear"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option></select></div>
+<div><label for="viewSemester">Semester</label><select id="viewSemester"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></div>
+</div><label for="viewCourse">Course unit</label><select id="viewCourse"></select><div id="publicResources" class="small">Choose a course unit to view approved resources.</div></div>
 </section>
 
-<section id="programmes">
-  <h2 class="section-title">Our Programmes</h2>
-  <p class="intro">One platform serving both academic programmes.</p>
-  <div class="programmes">
-    <div class="card">
-      <h3>🐾 BSc Animal Health</h3>
-      <p>Academic support and learning resources for BSc Animal Health Management students.</p>
-      <a class="btn" href="#bsc">Explore BSc</a>
-    </div>
-    <div class="card">
-      <h3>🩺 Bachelor of Veterinary Medicine</h3>
-      <p>Academic support and learning resources for BVM students.</p>
-      <a class="btn" href="#bvm">Explore BVM</a>
-    </div>
-  </div>
-</section>
+<section id="account"><h2 class="section-title">Staff Login</h2><p class="intro">Administrators and authorised class representatives can sign in to manage learning materials.</p>
+<div class="panel" id="loginPanel"><div id="message" role="status"></div><div class="row"><div><label for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="Enter your email"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"></div></div><button id="loginBtn">Log in</button><p class="small">Student browsing does not require an account. Staff accounts are created by the platform administrator.</p></div>
 
-<section id="bsc">
-  <h2 class="section-title">BSc Animal Health Resources</h2>
-  <p class="intro">Browse learning resources by year, semester and course unit.</p>
+<div class="panel hidden" id="staffPanel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2 id="welcome">Staff dashboard</h2><p id="roleInfo" class="small"></p></div><button class="secondary" id="logoutBtn">Log out</button></div>
+<div id="staffMessage" class="small" role="status"></div>
+<div id="uploadPanel"><h3>Upload learning material</h3><p class="small">Class representatives can upload for their assigned programme and year. Submissions are sent for administrator approval.</p>
+<div class="row"><div><label for="upProgramme">Programme</label><select id="upProgramme"><option>BSc</option><option>BVM</option></select></div><div><label for="upYear">Year</label><select id="upYear"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option></select></div><div><label for="upSemester">Semester</label><select id="upSemester"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></div></div>
+<label for="upCourse">Course unit</label><select id="upCourse"></select>
+<div class="row"><div><label for="category">Resource category</label><select id="category"><option value="lecture_notes">Lecture Notes</option><option value="revision_questions">Revision Questions</option></select></div><div><label for="title">Resource title</label><input id="title" maxlength="150" placeholder="e.g. Introduction lecture notes"></div></div>
+<label for="file">Choose file (maximum 25 MB)</label><input id="file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png">
+<button id="uploadBtn">Upload material</button></div>
+<div id="adminReview" class="hidden"><h3>Submissions awaiting review</h3><div id="pendingList" class="small">Loading submissions…</div></div>
+<div><h3>My submissions</h3><div id="mySubmissions" class="small">Loading…</div></div>
+</div></section>
 
-  <div class="year-card">
-    <h3>Year 1</h3>
-    <p>Course units are arranged according to their respective semesters.</p>
-
-    <details>
-      <summary>Semester 1 — 7 Course Units</summary>
-      <div class="unit-list">
-
-        <div class="unit">
-          <div class="unit-name">Introduction to Academic Communication Skills</div>
-          <div class="unit-code">COMS 111</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Environmental Education</div>
-          <div class="unit-code">ENSC 104</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Ethics, Integrity and National Values</div>
-          <div class="unit-code">PHIL 108</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Gross Anatomy</div>
-          <div class="unit-code">VAPP 111</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Veterinary Physiology I</div>
-          <div class="unit-code">VAPP 131</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">General Inorganic &amp; Physical Chemistry</div>
-          <div class="unit-code">CHEM 111</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Introduction to Animal Health Management</div>
-          <div class="unit-code">VSTP 111</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-      </div>
-    </details>
-
-    <details>
-      <summary>Semester 2 — 7 Course Units</summary>
-      <div class="unit-list">
-
-        <div class="unit">
-          <div class="unit-name">Principles of Entrepreneurship</div>
-          <div class="unit-code">AGBM 102</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Applied Animal Behaviour</div>
-          <div class="unit-code">VAPP 133</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Introduction to Agricultural Economics</div>
-          <div class="unit-code">AGEC 111</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Histology</div>
-          <div class="unit-code">VAPP 121</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Basic Embryology</div>
-          <div class="unit-code">VAPP 141</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Veterinary Physiology II</div>
-          <div class="unit-code">VAPP 132</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-        <div class="unit">
-          <div class="unit-name">Introduction to Organic Chemistry</div>
-          <div class="unit-code">CHEM 130</div>
-          <details>
-            <summary>Lecture Notes</summary>
-            <div class="resource-note">Lecture notes for this unit will be added here.</div>
-          </details>
-          <details>
-            <summary>Revision Questions</summary>
-            <div class="resource-note">CAT revision, practical revision materials and authorised past examination papers will be organised here.</div>
-          </details>
-        </div>
-
-      </div>
-    </details>
-  </div>
-
-  <div class="year-card">
-    <h3>Year 2</h3>
-    <p>Course units and learning resources are being prepared.</p>
-  </div>
-
-  <div class="year-card">
-    <h3>Year 3</h3>
-    <p>Course units and learning resources are being prepared.</p>
-  </div>
-
-  <div class="year-card">
-    <h3>Year 4</h3>
-    <p>Course units and learning resources are being prepared.</p>
-  </div>
-</section>
-
-<section id="bvm">
-  <h2 class="section-title">Bachelor of Veterinary Medicine Resources</h2>
-  <p class="intro">Academic support and learning resources for BVM students.</p>
-
-  <div class="resource-grid">
-    <div class="card"><h3>BVM Year 1</h3><p>Coming soon.</p></div>
-    <div class="card"><h3>BVM Year 2</h3><p>Coming soon.</p></div>
-    <div class="card"><h3>BVM Year 3</h3><p>Coming soon.</p></div>
-    <div class="card"><h3>BVM Year 4</h3><p>Coming soon.</p></div>
-    <div class="card"><h3>BVM Year 5</h3><p>Coming soon.</p></div>
-  </div>
-</section>
-
-<section id="announcements">
-  <h2 class="section-title">Announcements</h2>
-  <div class="card">
-    <h3>Welcome to OnTrack FVMS</h3>
-    <p>This platform is being developed to support academic communication, learning and revision across BSc and BVM programmes.</p>
-    <p>Further academic updates will be shared here.</p>
-  </div>
-</section>
-
-<section id="about">
-  <h2 class="section-title">About OnTrack FVMS</h2>
-  <div class="card">
-    <p>OnTrack FVMS is an independent academic support prototype designed to bring BSc and BVM students together through organised learning resources, revision support and academic updates.</p>
-    <p>Our goal is to encourage academic collaboration, accessibility of learning materials and a stronger sense of unity across the faculty.</p>
-    <div class="notice">
-      <strong>Important notice:</strong> OnTrack FVMS is an independent academic support prototype. It is not yet affiliated with or endorsed by the Faculty.
-    </div>
-  </div>
-</section>
-
+<section id="about"><h2 class="section-title">About OnTrack FVMS</h2><div class="card"><p>OnTrack FVMS is an independent academic support prototype designed to bring BSc and BVM students together through organised learning resources, revision support and academic updates.</p><div class="notice"><strong>Important notice:</strong> This is an independent academic support prototype. It is not yet affiliated with or endorsed by the Faculty.</div></div></section>
 </main>
+<footer><strong>🎓 OnTrack FVMS</strong><p>One faculty. One academic platform.</p><p>Independent academic support prototype · © 2026</p></footer>
 
-<footer>
-  <p><strong>🎓 OnTrack FVMS</strong></p>
-  <p>One faculty. One academic platform.</p>
-  <p>Independent academic support prototype.</p>
-  <p>&copy; 2026 OnTrack FVMS. All rights reserved.</p>
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+"use strict";
+const SUPABASE_URL = "https://kpurqbzasfnhccehbzod.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IXM4j4n0ufF8HKhaFv26CQ_f4nzVJqq";
+const BUCKET = "Learning-materials";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const bscCourses = {
+1:{1:[["COMS 111","Introduction to Academic Communication Skills"],["ENSC 104","Environmental Education"],["PHIL 108","Ethics, Integrity and National Values"],["VAPP 111","Gross Anatomy"],["VAPP 131","Veterinary Physiology I"],["CHEM 111","General Inorganic & Physical Chemistry"],["VSTP 111","Introduction to Animal Health Management"]],2:[["AGBM 102","Principles of Entrepreneurship"],["VAPP 133","Applied Animal Behaviour"],["AGEC 111","Introduction to Agricultural Economics"],["VAPP 121","Histology"],["VAPP 141","Basic Embryology"],["VAPP 132","Veterinary Physiology II"],["CHEM 130","Introduction to Organic Chemistry"]]}
+};
+let currentUser=null, currentRole=null;
+function courseOptions(programme,year,semester){
+ const courses=programme==="BSc"?(bscCourses[year]?.[semester]||[]):[];
+ return courses.length?courses:[["OTHER","Other / course unit not yet listed"]];
+}
+function fillCourse(selectId,programme,year,semester){
+ const el=$(selectId);el.innerHTML="";
+ courseOptions(programme,year,semester).forEach(([code,name])=>{const o=document.createElement("option");o.value=code;o.textContent=code==="OTHER"?name:code+" — "+name;el.appendChild(o)});
+}
+function syncCourseSelectors(){
+ fillCourse("viewCourse",$("viewProgramme").value,+$("viewYear").value,+$("viewSemester").value);
+ fillCourse("upCourse",$("upProgramme").value,+$("upYear").value,+$("upSemester").value);
+}
+["viewProgramme","viewYear","viewSemester"].forEach(id=>$(id).addEventListener("change",()=>{syncCourseSelectors();loadPublicResources()}));
+["upProgramme","upYear","upSemester"].forEach(id=>$(id).addEventListener("change",syncCourseSelectors));
+$("viewCourse").addEventListener("change",loadPublicResources);
+function showMessage(text,type="success"){const el=$("message");el.textContent=text;el.className=type;el.style.display="block"}
+function staffMessage(text){$("staffMessage").textContent=text}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function courseTitle(code,programme,year,semester){return courseOptions(programme,year,semester).find(x=>x[0]===code)?.[1]||code}
+async function loadPublicResources(){
+ const p=$("viewProgramme").value,y=+$("viewYear").value,s=+$("viewSemester").value,c=$("viewCourse").value;
+ const box=$("publicResources");if(!c){box.textContent="Choose a course unit.";return}
+ box.textContent="Loading approved materials…";
+ const {data,error}=await client.from("learning_resources").select("id,title,course_code,resource_category,storage_path,created_at").eq("programme",p).eq("academic_year",y).eq("semester",s).eq("course_code",c).eq("status","approved").order("created_at",{ascending:false});
+ if(error){box.textContent="Could not load resources. Please try again later.";return}
+ if(!data.length){box.textContent="No approved materials have been uploaded for this course yet.";return}
+ box.innerHTML=data.map(r=>`<div class="resource"><strong>${escapeHtml(r.title)}</strong><div class="small">${r.resource_category==="lecture_notes"?"Lecture Notes":"Revision Questions"}</div><button class="secondary" data-download="${escapeHtml(r.storage_path)}">Download</button></div>`).join("");
+ box.querySelectorAll("[data-download]").forEach(btn=>btn.addEventListener("click",()=>downloadFile(btn.dataset.download)));
+}
+async function downloadFile(path){
+ const {data,error}=await client.storage.from(BUCKET).createSignedUrl(path,90);
+ if(error||!data?.signedUrl){alert("Download is not available. The material may have been removed or its permissions need checking.");return}
+ window.open(data.signedUrl,"_blank","noopener");
+}
+async function loadRole(){
+ const {data,error}=await client.from("user_roles").select("role,assigned_programme,assigned_year").eq("user_id",currentUser.id).maybeSingle();
+ if(error||!data){currentRole=null;return}
+ currentRole=data;
+}
+function applyRoleRestrictions(){
+ const isRep=currentRole.role==="class_rep";
+ $("welcome").textContent=currentRole.role==="admin"?"Administrator dashboard":"Class representative dashboard";
+ $("roleInfo").textContent=isRep?`Assigned access: ${currentRole.assigned_programme}, Year ${currentRole.assigned_year}`:"Administrator access";
+ $("adminReview").classList.toggle("hidden",! (currentRole.role==="admin"));
+ if(isRep){$("upProgramme").value=currentRole.assigned_programme;$("upYear").value=String(currentRole.assigned_year);$("upProgramme").disabled=true;$("upYear").disabled=true}
+ else{$("upProgramme").disabled=false;$("upYear").disabled=false}
+ syncCourseSelectors();
+}
+async function login(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){showMessage("Enter your email and password.","error");return}
+ $("loginBtn").disabled=true;
+ const {data,error}=await client.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled=false;
+ if(error){showMessage(error.message,"error");return}
+ currentUser=data.user;await loadRole();
+ if(!currentRole){await client.auth.signOut();currentUser=null;showMessage("This account has no staff role. Ask the platform administrator to authorise it.","error");return}
+ $("loginPanel").classList.add("hidden");$("staffPanel").classList.remove("hidden");applyRoleRestrictions();
+ await loadMySubmissions();if(currentRole.role==="admin")await loadPending();
+ staffMessage("You are signed in.");
+}
+async function logout(){await client.auth.signOut();currentUser=null;currentRole=null;$("staffPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("password").value="";showMessage("You have logged out.","success")}
+async function upload(){
+ const file=$("file").files[0],title=$("title").value.trim(),programme=$("upProgramme").value,year=+$("upYear").value,semester=+$("upSemester").value,course=$("upCourse").value,category=$("category").value;
+ if(!file||!title){staffMessage("Enter a title and choose a file.");return}
+ if(file.size>25*1024*1024){staffMessage("That file is larger than 25 MB.");return}
+ if(currentRole.role==="class_rep"&&(programme!==currentRole.assigned_programme||year!==currentRole.assigned_year)){staffMessage("You can only upload for your assigned class.");return}
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=`${programme}/Year-${year}/Semester-${semester}/${course}/${category}/${Date.now()}_${safeName}`;
+ $("uploadBtn").disabled=true;staffMessage("Uploading file…");
+ const {error:storageError}=await client.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+ if(storageError){$("uploadBtn").disabled=false;staffMessage("Upload failed: "+storageError.message);return}
+ const status=currentRole.role==="admin"?"approved":"pending";
+ const {error:rowError}=await client.from("learning_resources").insert({programme,academic_year:year,semester,course_code:course,course_title:courseTitle(course,programme,year,semester),resource_category:category,title,storage_path:path,status,uploaded_by:currentUser.id});
+ if(rowError){
+   await client.storage.from(BUCKET).remove([path]);
+   $("uploadBtn").disabled=false;staffMessage("The file uploaded but its record could not be saved. The file was removed. Details: "+rowError.message);return;
+ }
+ $("uploadBtn").disabled=false;$("file").value="";$("title").value="";
+ staffMessage(status==="approved"?"Uploaded and published successfully.":"Uploaded successfully. It is awaiting administrator approval.");
+ await loadMySubmissions();if(currentRole.role==="admin")await loadPending();loadPublicResources();
+}
+function renderResourceRows(rows,admin=false){
+ if(!rows.length)return "<p>No submissions found.</p>";
+ return rows.map(r=>`<div class="resource"><strong>${escapeHtml(r.title)}</strong><div class="small">${escapeHtml(r.programme)} · Year ${r.academic_year} · Semester ${r.semester} · ${escapeHtml(r.course_code)}</div><span class="status ${r.status}">${escapeHtml(r.status)}</span> ${admin&&r.status==="pending"?`<button data-approve="${r.id}">Approve</button> <button class="danger" data-reject="${r.id}">Reject</button>`:""}</div>`).join("");
+}
+async function loadMySubmissions(){
+ const {data,error}=await client.from("learning_resources").select("id,title,programme,academic_year,semester,course_code,status").eq("uploaded_by",currentUser.id).order("created_at",{ascending:false});
+ $("mySubmissions").innerHTML=error?"Could not load your submissions.":renderResourceRows(data||[]);
+}
+async function loadPending(){
+ const {data,error}=await client.from("learning_resources").select("id,title,programme,academic_year,semester,course_code,status").eq("status","pending").order("created_at",{ascending:true});
+ $("pendingList").innerHTML=error?"Could not load pending submissions.":renderResourceRows(data||[],true);
+ $("pendingList").querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>review(b.dataset.approve,"approved")));
+ $("pendingList").querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>review(b.dataset.reject,"rejected")));
+}
+async function review(id,status){
+ const {error}=await client.from("learning_resources").update({status}).eq("id",id);
+ if(error){staffMessage("Could not update submission: "+error.message);return}
+ staffMessage(status==="approved"?"Material approved and now available to students.":"Material rejected.");await loadPending();await loadMySubmissions();loadPublicResources();
+}
+$("loginBtn").addEventListener("click",login);$("logoutBtn").addEventListener("click",logout);$("uploadBtn").addEventListener("click",upload);
+client.auth.getSession().then(async({data})=>{if(data.session){currentUser=data.session.user;await loadRole();if(currentRole){$("loginPanel").classList.add("hidden");$("staffPanel").classList.remove("hidden");applyRoleRestrictions();await loadMySubmissions();if(currentRole.role==="admin")await loadPending()}else await client.auth.signOut()}});
+syncCourseSelectors();loadPublicResources();
+})();
+</script>
 </body>
 </html>
